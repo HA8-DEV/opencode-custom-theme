@@ -76,9 +76,9 @@ pub fn render_gui_plugin_cjs(themes: &[ThemeDef]) -> String {
 \"settings.copied\":\"Copied!\",\
 \"settings.applied\":\"Applied!\",\
 \"settings.hint\":\"Changes update live when Custom is active. You can also define themes, background, and css in opencode.jsonc plugin options.\",\
-\"wp.section\":\"Background Wallpaper (Image / GIF / Video / YouTube)\",\
+\"wp.section\":\"Background Wallpaper (Image / Animated GIF / WebP / Video)\",\
 \"wp.upload\":\"Choose Local File (PNG/JPG/GIF/WebP/MP4/WebM)\",\
-\"wp.url.placeholder\":\"Paste image / GIF / MP4 / WebM or YouTube URL (https://...)\",\
+\"wp.url.placeholder\":\"Paste direct image / GIF / WebP / MP4 / WebM URL (https://...)\",\
 \"wp.url.apply\":\"Use URL\",\
 \"wp.clear\":\"Remove Wallpaper\",\
 \"wp.enable\":\"Enable wallpaper\",\
@@ -88,7 +88,8 @@ pub fn render_gui_plugin_cjs(themes: &[ThemeDef]) -> String {
 \"wp.fit\":\"Fit Mode\",\
 \"wp.saved\":\"Wallpaper active!\",\
 \"wp.removed\":\"Wallpaper removed\",\
-\"wp.err\":\"Could not load URL — use a direct image/GIF/MP4 link, a YouTube link, or Choose Local File.\",\
+\"wp.yt\":\"YouTube blocks desktop embeds (Error 153). Download the video as .mp4/.webm (or GIF) and click Choose Local File instead.\",\
+\"wp.err\":\"Could not load URL — use a direct image/GIF/MP4 link or Choose Local File.\",\
 \"wp.none\":\"No wallpaper selected\",\
 \"css.section\":\"Custom CSS\",\
 \"css.enable\":\"Enable custom CSS\",\
@@ -124,9 +125,9 @@ pub fn render_gui_plugin_cjs(themes: &[ThemeDef]) -> String {
 \"settings.copied\":\"Đã chép!\",\
 \"settings.applied\":\"Đã áp dụng!\",\
 \"settings.hint\":\"Màu cập nhật trực tiếp khi chọn Custom. Có thể cấu hình thêm themes, background và css trong opencode.jsonc.\",\
-\"wp.section\":\"Hình nền (Ảnh tĩnh / GIF động / Video MP4, WebM / YouTube)\",\
+\"wp.section\":\"Hình nền (Ảnh tĩnh / GIF động / WebP / Video MP4, WebM)\",\
 \"wp.upload\":\"Chọn file từ máy (PNG/JPG/GIF/WebP/MP4/WebM)\",\
-\"wp.url.placeholder\":\"Dán link ảnh / GIF / MP4 / WebM hoặc link YouTube (https://...)\",\
+\"wp.url.placeholder\":\"Dán link trực tiếp tới file ảnh / GIF / WebP / MP4 / WebM (https://...)\",\
 \"wp.url.apply\":\"Dùng link\",\
 \"wp.clear\":\"Xóa hình nền\",\
 \"wp.enable\":\"Bật hình nền\",\
@@ -136,7 +137,8 @@ pub fn render_gui_plugin_cjs(themes: &[ThemeDef]) -> String {
 \"wp.fit\":\"Kiểu hiển thị\",\
 \"wp.saved\":\"Đã bật hình nền!\",\
 \"wp.removed\":\"Đã xóa hình nền\",\
-\"wp.err\":\"Không tải được link này — hãy dùng link ảnh/GIF/MP4 trực tiếp, link YouTube, hoặc chọn file từ máy.\",\
+\"wp.yt\":\"YouTube chặn nhúng trên app desktop (Error 153). Hãy tải thành file .mp4/.webm (hoặc GIF) rồi bấm 'Chọn file từ máy'.\",\
+\"wp.err\":\"Không tải được link này — hãy dùng link trực tiếp tới file ảnh/GIF/MP4 hoặc chọn file từ máy.\",\
 \"wp.none\":\"Chưa chọn hình nền\",\
 \"css.section\":\"CSS tự viết (Custom CSS)\",\
 \"css.enable\":\"Bật Custom CSS\",\
@@ -603,7 +605,8 @@ const definition = {{
     function syncWallpaperDom(wp, mediaUrl) {{
       if (typeof document === 'undefined' || !document.documentElement) return;
       const existing = document.getElementById('oct-wallpaper-layer');
-      const active = Boolean(wp.enabled && mediaUrl);
+      const isYt = Boolean(mediaUrl && extractYouTubeId(mediaUrl));
+      const active = Boolean(wp.enabled && mediaUrl && !isYt);
       if (document.documentElement.classList) {{
         document.documentElement.classList.toggle('oct-has-wallpaper', active);
       }}
@@ -620,9 +623,7 @@ const definition = {{
           if (document.body.firstChild) document.body.insertBefore(layer, document.body.firstChild);
           else document.body.appendChild(layer);
         }}
-        const ytId = extractYouTubeId(mediaUrl);
-        const wantTag = ytId ? 'iframe' : isVideoSource(mediaUrl, wp.mime) ? 'video' : 'img';
-        const targetSrc = ytId ? youtubeEmbedUrl(ytId) : mediaUrl;
+        const wantTag = isVideoSource(mediaUrl, wp.mime) ? 'video' : 'img';
         const curEl = layer.firstChild;
         const curTag = curEl && curEl.tagName ? curEl.tagName.toLowerCase() : '';
         let el = curEl;
@@ -634,10 +635,6 @@ const definition = {{
             el.loop = true;
             el.muted = true;
             el.playsInline = true;
-          }} else if (wantTag === 'iframe') {{
-            el.setAttribute('allow', 'autoplay; encrypted-media');
-            el.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-            el.setAttribute('tabindex', '-1');
           }} else {{
             el.alt = '';
           }}
@@ -647,14 +644,14 @@ const definition = {{
           }});
           layer.appendChild(el);
         }}
-        if (el.src !== targetSrc) {{
-          el.src = targetSrc;
+        if (el.src !== mediaUrl) {{
+          el.src = mediaUrl;
           if (wantTag === 'video' && typeof el.play === 'function') {{
             try {{ el.play().catch(() => {{}}); }} catch (_) {{}}
           }}
         }}
         el.style.opacity = '1';
-        if (wantTag !== 'iframe') el.style.objectFit = wp.fit || 'cover';
+        el.style.objectFit = wp.fit || 'cover';
         el.style.filter = wp.blur > 0 ? ('blur(' + wp.blur + 'px)') : 'none';
 
         // Single non-stacking scrim overlay controlled by wp.opacity
@@ -922,6 +919,10 @@ const definition = {{
           urlBtn.addEventListener('click', () => {{
             const u = urlInput.value.trim();
             if (!u) return;
+            if (extractYouTubeId(u)) {{
+              wpStatus.textContent = ctx.t('wp.yt');
+              return;
+            }}
             wpEnableChk.checked = true;
             refreshWallpaper({{ ...wpState(), enabled: true, source: 'url', url: u, fileName: '', mime: '' }});
             wpStatus.textContent = ctx.t('wp.saved');

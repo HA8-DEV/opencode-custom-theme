@@ -370,8 +370,8 @@ function wallpaperTranslucentCss(wp, hasActiveMedia) {
 
 const definition = {
   i18n: {
-    en: {"cycle.title":"Cycle Custom Theme","cycle.desc":"Switch to the next opencode-custom-theme preset","wp.toggle.title":"Toggle Background Wallpaper","wp.toggle.desc":"Show or hide the custom image/GIF/video wallpaper","group":"Custom Theme","settings.title":"Custom Theme","settings.desc":"Customize colors, background wallpaper (image / GIF / video), and custom CSS live","settings.presets":"Presets","settings.editor":"Live Color Palette Editor","settings.name":"Theme Name","settings.apply":"Apply Custom Theme","settings.reset":"Reset","settings.export":"Copy JSON","settings.import":"Import JSON","settings.copied":"Copied!","settings.applied":"Applied!","settings.hint":"Changes update live when Custom is active. You can also define themes, background, and css in opencode.jsonc plugin options.","wp.section":"Background Wallpaper (Image / GIF / Video / YouTube)","wp.upload":"Choose Local File (PNG/JPG/GIF/WebP/MP4/WebM)","wp.url.placeholder":"Paste image / GIF / MP4 / WebM or YouTube URL (https://...)","wp.url.apply":"Use URL","wp.clear":"Remove Wallpaper","wp.enable":"Enable wallpaper","wp.opacity":"Wallpaper Brightness / Visibility","wp.surface":"Card & Panel Opacity","wp.blur":"Wallpaper Blur","wp.fit":"Fit Mode","wp.saved":"Wallpaper active!","wp.removed":"Wallpaper removed","wp.err":"Could not load URL — use a direct image/GIF/MP4 link, a YouTube link, or Choose Local File.","wp.none":"No wallpaper selected","css.section":"Custom CSS","css.enable":"Enable custom CSS","css.placeholder":"/* Write any custom CSS here (Ctrl+Enter to apply) */\n:root { --radius-md: 10px; }","css.apply":"Apply CSS","css.clear":"Clear CSS","css.snippets":"Starter Snippets:","css.applied":"CSS applied!","field.primary":"Primary Accent","field.bg":"Background","field.panel":"Panel Surface","field.element":"Elevated Element","field.text":"Text","field.muted":"Muted Text","field.accent":"Secondary Accent","field.border":"Border","pick.ember.title":"Apply Theme: Ember","pick.crimson-noir.title":"Apply Theme: Crimson Noir","pick.midnight-jade.title":"Apply Theme: Midnight Jade","pick.nordic-frost.title":"Apply Theme: Nordic Frost","pick.sakura-dusk.title":"Apply Theme: Sakura Dusk"},
-    vi: {"cycle.title":"Đổi giao diện tùy chỉnh","cycle.desc":"Chuyển sang preset tiếp theo của opencode-custom-theme","wp.toggle.title":"Bật/tắt ảnh nền tùy chỉnh","wp.toggle.desc":"Hiện hoặc ẩn ảnh nền / GIF động / video nền","group":"Giao diện tùy chỉnh","settings.title":"Giao diện tùy chỉnh","settings.desc":"Tùy chỉnh màu sắc, hình nền (ảnh tĩnh / GIF / WebP / video) và CSS tự viết trực tiếp","settings.presets":"Bộ màu có sẵn","settings.editor":"Trình chỉnh màu trực tiếp","settings.name":"Tên theme","settings.apply":"Áp dụng theme tùy chỉnh","settings.reset":"Đặt lại","settings.export":"Sao chép JSON","settings.import":"Nhập JSON","settings.copied":"Đã chép!","settings.applied":"Đã áp dụng!","settings.hint":"Màu cập nhật trực tiếp khi chọn Custom. Có thể cấu hình thêm themes, background và css trong opencode.jsonc.","wp.section":"Hình nền (Ảnh tĩnh / GIF động / Video MP4, WebM / YouTube)","wp.upload":"Chọn file từ máy (PNG/JPG/GIF/WebP/MP4/WebM)","wp.url.placeholder":"Dán link ảnh / GIF / MP4 / WebM hoặc link YouTube (https://...)","wp.url.apply":"Dùng link","wp.clear":"Xóa hình nền","wp.enable":"Bật hình nền","wp.opacity":"Độ rõ hình nền","wp.surface":"Độ đậm thẻ & panel","wp.blur":"Độ mờ (Blur)","wp.fit":"Kiểu hiển thị","wp.saved":"Đã bật hình nền!","wp.removed":"Đã xóa hình nền","wp.err":"Không tải được link này — hãy dùng link ảnh/GIF/MP4 trực tiếp, link YouTube, hoặc chọn file từ máy.","wp.none":"Chưa chọn hình nền","css.section":"CSS tự viết (Custom CSS)","css.enable":"Bật Custom CSS","css.placeholder":"/* Viết CSS tùy chỉnh tại đây (Ctrl+Enter để áp dụng) */\n:root { --radius-md: 10px; }","css.apply":"Áp dụng CSS","css.clear":"Xóa CSS","css.snippets":"Mẫu CSS nhanh:","css.applied":"Đã áp dụng CSS!","field.primary":"Màu chính","field.bg":"Nền chính","field.panel":"Nền panel","field.element":"Nền thẻ / nút","field.text":"Màu chữ","field.muted":"Chữ phụ","field.accent":"Điểm nhấn","field.border":"Viền","pick.ember.title":"Áp dụng giao diện: Ember","pick.crimson-noir.title":"Áp dụng giao diện: Crimson Noir","pick.midnight-jade.title":"Áp dụng giao diện: Midnight Jade","pick.nordic-frost.title":"Áp dụng giao diện: Nordic Frost","pick.sakura-dusk.title":"Áp dụng giao diện: Sakura Dusk"},
+    en: {"cycle.title":"Cycle Custom Theme","cycle.desc":"Switch to the next opencode-custom-theme preset","wp.toggle.title":"Toggle Background Wallpaper","wp.toggle.desc":"Show or hide the custom image/GIF/video wallpaper","group":"Custom Theme","settings.title":"Custom Theme","settings.desc":"Customize colors, background wallpaper (image / GIF / video), and custom CSS live","settings.presets":"Presets","settings.editor":"Live Color Palette Editor","settings.name":"Theme Name","settings.apply":"Apply Custom Theme","settings.reset":"Reset","settings.export":"Copy JSON","settings.import":"Import JSON","settings.copied":"Copied!","settings.applied":"Applied!","settings.hint":"Changes update live when Custom is active. You can also define themes, background, and css in opencode.jsonc plugin options.","wp.section":"Background Wallpaper (Image / Animated GIF / WebP / Video)","wp.upload":"Choose Local File (PNG/JPG/GIF/WebP/MP4/WebM)","wp.url.placeholder":"Paste direct image / GIF / WebP / MP4 / WebM URL (https://...)","wp.url.apply":"Use URL","wp.clear":"Remove Wallpaper","wp.enable":"Enable wallpaper","wp.opacity":"Wallpaper Brightness / Visibility","wp.surface":"Card & Panel Opacity","wp.blur":"Wallpaper Blur","wp.fit":"Fit Mode","wp.saved":"Wallpaper active!","wp.removed":"Wallpaper removed","wp.yt":"YouTube blocks desktop embeds (Error 153). Download the video as .mp4/.webm (or GIF) and click Choose Local File instead.","wp.err":"Could not load URL — use a direct image/GIF/MP4 link or Choose Local File.","wp.none":"No wallpaper selected","css.section":"Custom CSS","css.enable":"Enable custom CSS","css.placeholder":"/* Write any custom CSS here (Ctrl+Enter to apply) */\n:root { --radius-md: 10px; }","css.apply":"Apply CSS","css.clear":"Clear CSS","css.snippets":"Starter Snippets:","css.applied":"CSS applied!","field.primary":"Primary Accent","field.bg":"Background","field.panel":"Panel Surface","field.element":"Elevated Element","field.text":"Text","field.muted":"Muted Text","field.accent":"Secondary Accent","field.border":"Border","pick.ember.title":"Apply Theme: Ember","pick.crimson-noir.title":"Apply Theme: Crimson Noir","pick.midnight-jade.title":"Apply Theme: Midnight Jade","pick.nordic-frost.title":"Apply Theme: Nordic Frost","pick.sakura-dusk.title":"Apply Theme: Sakura Dusk"},
+    vi: {"cycle.title":"Đổi giao diện tùy chỉnh","cycle.desc":"Chuyển sang preset tiếp theo của opencode-custom-theme","wp.toggle.title":"Bật/tắt ảnh nền tùy chỉnh","wp.toggle.desc":"Hiện hoặc ẩn ảnh nền / GIF động / video nền","group":"Giao diện tùy chỉnh","settings.title":"Giao diện tùy chỉnh","settings.desc":"Tùy chỉnh màu sắc, hình nền (ảnh tĩnh / GIF / WebP / video) và CSS tự viết trực tiếp","settings.presets":"Bộ màu có sẵn","settings.editor":"Trình chỉnh màu trực tiếp","settings.name":"Tên theme","settings.apply":"Áp dụng theme tùy chỉnh","settings.reset":"Đặt lại","settings.export":"Sao chép JSON","settings.import":"Nhập JSON","settings.copied":"Đã chép!","settings.applied":"Đã áp dụng!","settings.hint":"Màu cập nhật trực tiếp khi chọn Custom. Có thể cấu hình thêm themes, background và css trong opencode.jsonc.","wp.section":"Hình nền (Ảnh tĩnh / GIF động / WebP / Video MP4, WebM)","wp.upload":"Chọn file từ máy (PNG/JPG/GIF/WebP/MP4/WebM)","wp.url.placeholder":"Dán link trực tiếp tới file ảnh / GIF / WebP / MP4 / WebM (https://...)","wp.url.apply":"Dùng link","wp.clear":"Xóa hình nền","wp.enable":"Bật hình nền","wp.opacity":"Độ rõ hình nền","wp.surface":"Độ đậm thẻ & panel","wp.blur":"Độ mờ (Blur)","wp.fit":"Kiểu hiển thị","wp.saved":"Đã bật hình nền!","wp.removed":"Đã xóa hình nền","wp.yt":"YouTube chặn nhúng trên app desktop (Error 153). Hãy tải thành file .mp4/.webm (hoặc GIF) rồi bấm 'Chọn file từ máy'.","wp.err":"Không tải được link này — hãy dùng link trực tiếp tới file ảnh/GIF/MP4 hoặc chọn file từ máy.","wp.none":"Chưa chọn hình nền","css.section":"CSS tự viết (Custom CSS)","css.enable":"Bật Custom CSS","css.placeholder":"/* Viết CSS tùy chỉnh tại đây (Ctrl+Enter để áp dụng) */\n:root { --radius-md: 10px; }","css.apply":"Áp dụng CSS","css.clear":"Xóa CSS","css.snippets":"Mẫu CSS nhanh:","css.applied":"Đã áp dụng CSS!","field.primary":"Màu chính","field.bg":"Nền chính","field.panel":"Nền panel","field.element":"Nền thẻ / nút","field.text":"Màu chữ","field.muted":"Chữ phụ","field.accent":"Điểm nhấn","field.border":"Viền","pick.ember.title":"Áp dụng giao diện: Ember","pick.crimson-noir.title":"Áp dụng giao diện: Crimson Noir","pick.midnight-jade.title":"Áp dụng giao diện: Midnight Jade","pick.nordic-frost.title":"Áp dụng giao diện: Nordic Frost","pick.sakura-dusk.title":"Áp dụng giao diện: Sakura Dusk"},
   },
   setup(ctx) {
     const pluginPrefix = (ctx && ctx.id ? ctx.id : 'opencode-custom-theme') + ':';
@@ -393,7 +393,8 @@ const definition = {
     function syncWallpaperDom(wp, mediaUrl) {
       if (typeof document === 'undefined' || !document.documentElement) return;
       const existing = document.getElementById('oct-wallpaper-layer');
-      const active = Boolean(wp.enabled && mediaUrl);
+      const isYt = Boolean(mediaUrl && extractYouTubeId(mediaUrl));
+      const active = Boolean(wp.enabled && mediaUrl && !isYt);
       if (document.documentElement.classList) {
         document.documentElement.classList.toggle('oct-has-wallpaper', active);
       }
@@ -410,9 +411,7 @@ const definition = {
           if (document.body.firstChild) document.body.insertBefore(layer, document.body.firstChild);
           else document.body.appendChild(layer);
         }
-        const ytId = extractYouTubeId(mediaUrl);
-        const wantTag = ytId ? 'iframe' : isVideoSource(mediaUrl, wp.mime) ? 'video' : 'img';
-        const targetSrc = ytId ? youtubeEmbedUrl(ytId) : mediaUrl;
+        const wantTag = isVideoSource(mediaUrl, wp.mime) ? 'video' : 'img';
         const curEl = layer.firstChild;
         const curTag = curEl && curEl.tagName ? curEl.tagName.toLowerCase() : '';
         let el = curEl;
@@ -424,10 +423,6 @@ const definition = {
             el.loop = true;
             el.muted = true;
             el.playsInline = true;
-          } else if (wantTag === 'iframe') {
-            el.setAttribute('allow', 'autoplay; encrypted-media');
-            el.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-            el.setAttribute('tabindex', '-1');
           } else {
             el.alt = '';
           }
@@ -437,14 +432,14 @@ const definition = {
           });
           layer.appendChild(el);
         }
-        if (el.src !== targetSrc) {
-          el.src = targetSrc;
+        if (el.src !== mediaUrl) {
+          el.src = mediaUrl;
           if (wantTag === 'video' && typeof el.play === 'function') {
             try { el.play().catch(() => {}); } catch (_) {}
           }
         }
         el.style.opacity = '1';
-        if (wantTag !== 'iframe') el.style.objectFit = wp.fit || 'cover';
+        el.style.objectFit = wp.fit || 'cover';
         el.style.filter = wp.blur > 0 ? ('blur(' + wp.blur + 'px)') : 'none';
 
         // Single non-stacking scrim overlay controlled by wp.opacity
@@ -712,6 +707,10 @@ const definition = {
           urlBtn.addEventListener('click', () => {
             const u = urlInput.value.trim();
             if (!u) return;
+            if (extractYouTubeId(u)) {
+              wpStatus.textContent = ctx.t('wp.yt');
+              return;
+            }
             wpEnableChk.checked = true;
             refreshWallpaper({ ...wpState(), enabled: true, source: 'url', url: u, fileName: '', mime: '' });
             wpStatus.textContent = ctx.t('wp.saved');
