@@ -1,0 +1,14 @@
+/target/
+/node_modules/
+/preview/
+/preview-appdata/
+/preview-user-data/
+daemon.log
+*.bak
+
+# Keep prebuilt plugin bundles tracked so `opencode plugin add github:<user>/opencode-custom-theme`
+# works out of the box without requiring Rust/Cargo on the user's machine.
+!dist/
+!dist/server.mjs
+!dist/gui-experimental.cjs
+!dist/theme_payload.js

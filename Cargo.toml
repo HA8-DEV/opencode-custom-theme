@@ -1,0 +1,22 @@
+[package]
+name = "opencode-custom-theme"
+version = "0.1.0"
+edition = "2021"
+description = "Custom theme mod and startup loading companion for OpenCode (CDP injection, no app files modified)"
+license = "MIT"
+
+[lib]
+name = "opencode_custom_theme"
+path = "src/lib.rs"
+
+[[bin]]
+name = "opencode-custom-theme"
+path = "src/main.rs"
+
+[[bin]]
+name = "opencode-custom-theme-daemon"
+path = "src/bin/daemon.rs"
+
+[profile.release]
+opt-level = 2
+lto = true

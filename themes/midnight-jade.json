@@ -1,0 +1,42 @@
+{
+  "$schema": "https://opencode.ai/theme.json",
+  "name": "midnight-jade",
+  "displayName": "Midnight Jade",
+  "defs": {
+    "bg": "#0b1210",
+    "panel": "#111b18",
+    "element": "#192823",
+    "text": "#ddeee7",
+    "muted": "#7fa397",
+    "primary": "#38d9a9",
+    "accent": "#63e6be",
+    "success": "#51cf66",
+    "warning": "#ffd43b",
+    "error": "#ff6b6b",
+    "info": "#4dabf7",
+    "border": "#243b34",
+    "diffAdded": "#2f9e44",
+    "diffRemoved": "#e03131",
+    "diffContext": "#6c8c81"
+  },
+  "theme": {
+    "primary": "primary",
+    "secondary": "muted",
+    "accent": "accent",
+    "error": "error",
+    "warning": "warning",
+    "success": "success",
+    "info": "info",
+    "text": "text",
+    "textMuted": "muted",
+    "background": "bg",
+    "backgroundPanel": "panel",
+    "backgroundElement": "element",
+    "border": "border",
+    "borderActive": "primary",
+    "borderSubtle": "border",
+    "diffAdded": "diffAdded",
+    "diffRemoved": "diffRemoved",
+    "diffContext": "diffContext"
+  }
+}

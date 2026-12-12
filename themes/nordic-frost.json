@@ -1,0 +1,42 @@
+{
+  "$schema": "https://opencode.ai/theme.json",
+  "name": "nordic-frost",
+  "displayName": "Nordic Frost",
+  "defs": {
+    "bg": "#0f141c",
+    "panel": "#151c27",
+    "element": "#1e2838",
+    "text": "#e2ebf5",
+    "muted": "#889bb3",
+    "primary": "#66d9ef",
+    "accent": "#81a1c1",
+    "success": "#a3be8c",
+    "warning": "#ebcb8b",
+    "error": "#bf616a",
+    "info": "#88c0d0",
+    "border": "#2b384d",
+    "diffAdded": "#8fbcbb",
+    "diffRemoved": "#bf616a",
+    "diffContext": "#708299"
+  },
+  "theme": {
+    "primary": "primary",
+    "secondary": "muted",
+    "accent": "accent",
+    "error": "error",
+    "warning": "warning",
+    "success": "success",
+    "info": "info",
+    "text": "text",
+    "textMuted": "muted",
+    "background": "bg",
+    "backgroundPanel": "panel",
+    "backgroundElement": "element",
+    "border": "border",
+    "borderActive": "primary",
+    "borderSubtle": "border",
+    "diffAdded": "diffAdded",
+    "diffRemoved": "diffRemoved",
+    "diffContext": "diffContext"
+  }
+}

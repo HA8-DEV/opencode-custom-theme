@@ -1,0 +1,42 @@
+{
+  "$schema": "https://opencode.ai/theme.json",
+  "name": "crimson-noir",
+  "displayName": "Crimson Noir",
+  "defs": {
+    "bg": "#110c0e",
+    "panel": "#1a1114",
+    "element": "#26181d",
+    "text": "#f0dfe3",
+    "muted": "#a3838c",
+    "primary": "#ff4d6d",
+    "accent": "#ff8fa3",
+    "success": "#70e000",
+    "warning": "#ffb703",
+    "error": "#ff2a55",
+    "info": "#72efdd",
+    "border": "#3b242c",
+    "diffAdded": "#38b000",
+    "diffRemoved": "#d90429",
+    "diffContext": "#8c6d76"
+  },
+  "theme": {
+    "primary": "primary",
+    "secondary": "muted",
+    "accent": "accent",
+    "error": "error",
+    "warning": "warning",
+    "success": "success",
+    "info": "info",
+    "text": "text",
+    "textMuted": "muted",
+    "background": "bg",
+    "backgroundPanel": "panel",
+    "backgroundElement": "element",
+    "border": "border",
+    "borderActive": "primary",
+    "borderSubtle": "border",
+    "diffAdded": "diffAdded",
+    "diffRemoved": "diffRemoved",
+    "diffContext": "diffContext"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "opencode-custom-theme",
+  "version": "0.2.0",
+  "description": "Custom theme suite (Ember, Midnight Jade, Nordic Frost, Crimson Noir, Sakura Dusk) and startup loading companion for OpenCode Desktop & TUI",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HA8-DEV/opencode-custom-theme.git"
+  },
+  "type": "module",
+  "main": "./dist/server.mjs",
+  "exports": {
+    ".": "./dist/server.mjs",
+    "./server": "./dist/server.mjs",
+    "./gui-experimental": "./dist/gui-experimental.cjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/server.mjs",
+    "dist/gui-experimental.cjs",
+    "dist/theme_payload.js",
+    "themes",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "opencode-theme",
+    "theme",
+    "custom-theme"
+  ],
+  "scripts": {
+    "build": "cargo build --release && ./target/release/opencode-custom-theme build",
+    "test": "cargo test"
+  },
+  "devDependencies": {
+    "classic-level": "^3.0.0"
+  }
+}

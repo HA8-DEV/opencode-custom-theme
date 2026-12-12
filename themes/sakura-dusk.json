@@ -1,0 +1,42 @@
+{
+  "$schema": "https://opencode.ai/theme.json",
+  "name": "sakura-dusk",
+  "displayName": "Sakura Dusk",
+  "defs": {
+    "bg": "#141019",
+    "panel": "#1d1724",
+    "element": "#292033",
+    "text": "#efe4f7",
+    "muted": "#a391b5",
+    "primary": "#f78fb3",
+    "accent": "#c792ea",
+    "success": "#8ce99a",
+    "warning": "#ffe066",
+    "error": "#ff6b81",
+    "info": "#74c0fc",
+    "border": "#3c2e4a",
+    "diffAdded": "#69db7c",
+    "diffRemoved": "#ff6b81",
+    "diffContext": "#8a789c"
+  },
+  "theme": {
+    "primary": "primary",
+    "secondary": "muted",
+    "accent": "accent",
+    "error": "error",
+    "warning": "warning",
+    "success": "success",
+    "info": "info",
+    "text": "text",
+    "textMuted": "muted",
+    "background": "bg",
+    "backgroundPanel": "panel",
+    "backgroundElement": "element",
+    "border": "border",
+    "borderActive": "primary",
+    "borderSubtle": "border",
+    "diffAdded": "diffAdded",
+    "diffRemoved": "diffRemoved",
+    "diffContext": "diffContext"
+  }
+}
