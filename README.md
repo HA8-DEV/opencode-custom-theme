@@ -1,10 +1,12 @@
 # opencode-custom-theme
 
-Custom theme pack + startup loading companion for **OpenCode Desktop & TUI**.
+Custom theme pack, **live Custom CSS editor**, **image / animated GIF / video wallpaper** engine, and startup loading companion for **OpenCode Desktop & TUI**.
 
 - **Works natively on stock OpenCode Desktop** (Windows, macOS, Linux) — **no `app.asar` patching**, **no CDP flags**, **zero runtime dependencies**.
+- **Custom Background Wallpaper** — use any local file or URL: **PNG / JPG / WebP / AVIF**, **animated GIF / animated WebP**, or looping **MP4 / WebM video** with live opacity, panel translucency, blur, and fit sliders (stored in IndexedDB so large files work offline without any extra server).
+- **Live Custom CSS Editor** — write and apply any custom CSS directly inside **Settings › Custom Theme** (with 1-click starter snippets and `Ctrl+Enter` live apply).
 - **5 curated themes** with both **Dark** and derived **Light** variants, registered directly inside **Settings › Appearance › Theme**.
-- **Command Palette shortcuts** to switch or cycle themes live (English & Vietnamese).
+- **Command Palette shortcuts** to cycle themes or toggle wallpaper live (English & Vietnamese).
 - **Optional Rust CLI** (std-only, builds offline) for installing TUI themes, previewing palettes in terminal, monitoring OpenCode startup timing (`opencode.log`), and running a CDP/media daemon on dev builds.
 
 ---
@@ -56,17 +58,26 @@ Add the package specifier to the `"plugins"` array in `~/.config/opencode/openco
 
 ---
 
-## Customize Colors (3 Ways)
+## Customize Wallpapers, CSS & Colors (3 Ways)
 
-### 1. Live In-App Visual Editor (Easiest — No Code, No Restart)
+### 1. Live In-App Editor in `Settings › Custom Theme` (Easiest — No Code, No Restart)
 
-1. Open **Settings › Custom Theme** inside OpenCode Desktop.
-2. Click any preset card to start from it, then tweak **Primary Accent**, **Background**, **Panel Surface**, **Elevated Element**, **Text**, **Muted Text**, **Secondary Accent**, and **Border** using the color pickers or hex inputs.
-3. Colors update **live** and are saved automatically across restarts. Use **Copy JSON** / **Import JSON** to share or back up your palette.
+Open **Settings › Custom Theme** inside OpenCode Desktop:
 
-### 2. Custom Themes in `opencode.jsonc` (No Fork / No Rust Required)
+- **Background Wallpaper (Image / Animated GIF / WebP / Video)**:
+  - Click **Choose Local File** to upload any local `PNG`, `JPG`, `GIF` (animated), `WebP` (static or animated), `MP4`, or `WebM` looping video — saved locally in IndexedDB (handles large files, persists across restarts).
+  - Or paste any direct `https://...` image / GIF / video URL and click **Use URL**.
+  - Tune **Wallpaper Opacity**, **Panel Opacity (Darkness)** (controls how translucent OpenCode's surfaces become over the wallpaper), **Wallpaper Blur**, and **Fit Mode** (`cover` / `contain` / `fill`) live.
+  - Toggle wallpaper anytime from the Command Palette via **`Toggle Background Wallpaper`**.
+- **Live Custom CSS**:
+  - Write any CSS in the **Custom CSS** editor and press `Ctrl+Enter` (or click **Apply CSS**) to see changes immediately.
+  - Use the 1-click **Starter Snippets** (*Glass Panels*, *Neon Focus*, *Rounded UI*, *Custom Font*) to get started fast.
+- **Live Color Palette**:
+  - Click any preset card to clone it, tweak the 8 color tokens with pickers or hex codes, and **Copy JSON** / **Import JSON** anytime.
 
-Pass a `"themes"` array in plugin options inside `~/.config/opencode/opencode.jsonc`:
+### 2. Declarative Config in `opencode.jsonc` (No Fork / No Rust Required)
+
+Configure custom `themes`, `background` wallpaper, and `css` directly in `~/.config/opencode/opencode.jsonc`:
 
 ```jsonc
 {
@@ -74,6 +85,14 @@ Pass a `"themes"` array in plugin options inside `~/.config/opencode/opencode.js
     [
       "github:HA8-DEV/opencode-custom-theme",
       {
+        "background": {
+          "url": "https://example.com/animated-wallpaper.gif",
+          "opacity": 0.55,
+          "surfaceOpacity": 0.78,
+          "blur": 2,
+          "fit": "cover"
+        },
+        "css": ":root { --radius-md: 10px; }",
         "themes": [
           {
             "id": "cyber-mint",

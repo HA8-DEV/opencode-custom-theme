@@ -1,7 +1,7 @@
 {
   "name": "opencode-custom-theme",
-  "version": "0.2.0",
-  "description": "Custom theme suite (Ember, Midnight Jade, Nordic Frost, Crimson Noir, Sakura Dusk) and startup loading companion for OpenCode Desktop & TUI",
+  "version": "0.3.0",
+  "description": "Custom theme pack, live Custom CSS editor, image/GIF/video wallpaper support, and startup loading monitor for OpenCode Desktop & TUI",
   "license": "MIT",
   "repository": {
     "type": "git",
