@@ -37,11 +37,11 @@ opencode plugin add opencode-custom-theme
 
 ### Option 3: Manual `opencode.jsonc`
 
-Add the package specifier to the `"plugin"` array in `~/.config/opencode/opencode.jsonc`:
+Add the package specifier to the `"plugins"` array in `~/.config/opencode/opencode.jsonc`:
 
 ```jsonc
 {
-  "plugin": [
+  "plugins": [
     "github:HA8-DEV/opencode-custom-theme"
   ]
 }
@@ -50,14 +50,61 @@ Add the package specifier to the `"plugin"` array in `~/.config/opencode/opencod
 ### Activate Your Theme
 
 1. **Restart OpenCode Desktop** completely so the plugin loads.
-2. Open **Settings › Appearance › Theme** and select **Ember**, **Midnight Jade**, **Nordic Frost**, **Crimson Noir**, or **Sakura Dusk**.
-3. Or open the **Command Palette** (`Ctrl+Shift+P` / `Cmd+Shift+P`) and run **`Cycle Custom Theme`** (or **`Apply Theme: <Name>`**) to switch themes instantly.
+2. Open **Settings › Appearance › Theme** and select **Ember**, **Midnight Jade**, **Nordic Frost**, **Crimson Noir**, **Sakura Dusk**, or **Custom**.
+3. Open **Settings › Custom Theme** to pick presets or edit colors live with native color pickers (no config files or restarts needed).
+4. Or open the **Command Palette** (`Ctrl+Shift+P` / `Cmd+Shift+P`) and run **`Cycle Custom Theme`** (or **`Apply Theme: <Name>`**) to switch themes instantly.
+
+---
+
+## Customize Colors (3 Ways)
+
+### 1. Live In-App Visual Editor (Easiest — No Code, No Restart)
+
+1. Open **Settings › Custom Theme** inside OpenCode Desktop.
+2. Click any preset card to start from it, then tweak **Primary Accent**, **Background**, **Panel Surface**, **Elevated Element**, **Text**, **Muted Text**, **Secondary Accent**, and **Border** using the color pickers or hex inputs.
+3. Colors update **live** and are saved automatically across restarts. Use **Copy JSON** / **Import JSON** to share or back up your palette.
+
+### 2. Custom Themes in `opencode.jsonc` (No Fork / No Rust Required)
+
+Pass a `"themes"` array in plugin options inside `~/.config/opencode/opencode.jsonc`:
+
+```jsonc
+{
+  "plugins": [
+    [
+      "github:HA8-DEV/opencode-custom-theme",
+      {
+        "themes": [
+          {
+            "id": "cyber-mint",
+            "name": "Cyber Mint",
+            "bg": "#090b12",
+            "panel": "#101422",
+            "element": "#181e33",
+            "text": "#e4ecff",
+            "muted": "#8292b8",
+            "primary": "#00f5d4",
+            "accent": "#ff4d94",
+            "border": "#242e4d"
+          }
+        ]
+      }
+    ]
+  ]
+}
+```
+
+Both **Dark** and **Light** variants are generated automatically and listed in **Settings › Appearance › Theme** + the **Command Palette**.
+
+### 3. Custom Theme JSON Files (for TUI + Repo Builds)
+
+Drop any OpenCode TUI theme JSON into [`themes/`](themes/) (e.g. copy `themes/ember.json` → `themes/ocean-glow.json`), edit `"name"`, `"displayName"`, and hex colors in `"defs"`, then run `opencode-custom-theme build` / `apply --all`.
 
 ---
 
 ## Install TUI Themes & Full Local CLI (Optional)
 
-If you also want the **OpenCode TUI themes**, terminal palette preview, startup loading monitor, or want to build custom themes yourself, clone the repository and build with Rust (`cargo`):
+If you also want the **OpenCode TUI themes**, terminal palette preview, or startup loading monitor, clone the repository and build with Rust (`cargo`):
 
 ```bash
 git clone https://github.com/HA8-DEV/opencode-custom-theme.git
@@ -113,12 +160,9 @@ opencode-custom-theme loading --once   # one-shot summary (slow gaps >= 250ms fl
 
 ---
 
-## Create Your Own Theme
+## Theme File Schema Example (`themes/<name>.json`)
 
-You can add new themes without touching any Rust or JavaScript code:
-
-1. Duplicate any file in [`themes/`](themes/) — for example `themes/ember.json` → `themes/ocean-glow.json`.
-2. Edit `"name"` (lowercase letters, digits, hyphens), `"displayName"`, and the hex values in `"defs"`:
+For TUI themes or forked builds, each file in [`themes/`](themes/) follows the OpenCode theme schema:
    ```json
    {
      "$schema": "https://opencode.ai/theme.json",
