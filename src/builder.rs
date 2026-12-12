@@ -76,18 +76,19 @@ pub fn render_gui_plugin_cjs(themes: &[ThemeDef]) -> String {
 \"settings.copied\":\"Copied!\",\
 \"settings.applied\":\"Applied!\",\
 \"settings.hint\":\"Changes update live when Custom is active. You can also define themes, background, and css in opencode.jsonc plugin options.\",\
-\"wp.section\":\"Background Wallpaper (Image / Animated GIF / Video)\",\
+\"wp.section\":\"Background Wallpaper (Image / GIF / Video / YouTube)\",\
 \"wp.upload\":\"Choose Local File (PNG/JPG/GIF/WebP/MP4/WebM)\",\
-\"wp.url.placeholder\":\"Or paste direct image / GIF / MP4 / WebM URL (https://...)\",\
+\"wp.url.placeholder\":\"Paste image / GIF / MP4 / WebM or YouTube URL (https://...)\",\
 \"wp.url.apply\":\"Use URL\",\
 \"wp.clear\":\"Remove Wallpaper\",\
 \"wp.enable\":\"Enable wallpaper\",\
-\"wp.opacity\":\"Wallpaper Opacity\",\
-\"wp.surface\":\"Panel Opacity (Darkness)\",\
+\"wp.opacity\":\"Wallpaper Brightness / Visibility\",\
+\"wp.surface\":\"Card & Panel Opacity\",\
 \"wp.blur\":\"Wallpaper Blur\",\
 \"wp.fit\":\"Fit Mode\",\
-\"wp.saved\":\"Wallpaper saved!\",\
+\"wp.saved\":\"Wallpaper active!\",\
 \"wp.removed\":\"Wallpaper removed\",\
+\"wp.err\":\"Could not load URL — use a direct image/GIF/MP4 link, a YouTube link, or Choose Local File.\",\
 \"wp.none\":\"No wallpaper selected\",\
 \"css.section\":\"Custom CSS\",\
 \"css.enable\":\"Enable custom CSS\",\
@@ -123,18 +124,19 @@ pub fn render_gui_plugin_cjs(themes: &[ThemeDef]) -> String {
 \"settings.copied\":\"Đã chép!\",\
 \"settings.applied\":\"Đã áp dụng!\",\
 \"settings.hint\":\"Màu cập nhật trực tiếp khi chọn Custom. Có thể cấu hình thêm themes, background và css trong opencode.jsonc.\",\
-\"wp.section\":\"Hình nền (Ảnh tĩnh / Ảnh động GIF / WebP / Video MP4, WebM)\",\
+\"wp.section\":\"Hình nền (Ảnh tĩnh / GIF động / Video MP4, WebM / YouTube)\",\
 \"wp.upload\":\"Chọn file từ máy (PNG/JPG/GIF/WebP/MP4/WebM)\",\
-\"wp.url.placeholder\":\"Hoặc dán link ảnh / GIF / video (https://...)\",\
+\"wp.url.placeholder\":\"Dán link ảnh / GIF / MP4 / WebM hoặc link YouTube (https://...)\",\
 \"wp.url.apply\":\"Dùng link\",\
 \"wp.clear\":\"Xóa hình nền\",\
 \"wp.enable\":\"Bật hình nền\",\
 \"wp.opacity\":\"Độ rõ hình nền\",\
-\"wp.surface\":\"Độ đậm nền UI (để dễ đọc chữ)\",\
+\"wp.surface\":\"Độ đậm thẻ & panel\",\
 \"wp.blur\":\"Độ mờ (Blur)\",\
 \"wp.fit\":\"Kiểu hiển thị\",\
-\"wp.saved\":\"Đã lưu hình nền!\",\
+\"wp.saved\":\"Đã bật hình nền!\",\
 \"wp.removed\":\"Đã xóa hình nền\",\
+\"wp.err\":\"Không tải được link này — hãy dùng link ảnh/GIF/MP4 trực tiếp, link YouTube, hoặc chọn file từ máy.\",\
 \"wp.none\":\"Chưa chọn hình nền\",\
 \"css.section\":\"CSS tự viết (Custom CSS)\",\
 \"css.enable\":\"Bật Custom CSS\",\
@@ -171,10 +173,12 @@ pub fn render_gui_plugin_cjs(themes: &[ThemeDef]) -> String {
         ":root[data-theme^='opencode-custom-theme:'] *::-webkit-scrollbar-thumb{background:var(--border-base,rgba(255,255,255,.16));border-radius:4px;}\n",
         ":root[data-theme^='opencode-custom-theme:'] *::-webkit-scrollbar-thumb:hover{background:var(--border-selected,rgba(255,180,84,.55));}\n",
         ":root[data-theme^='opencode-custom-theme:'] ::selection{background:color-mix(in srgb,var(--border-selected,#ffb454) 30%,transparent);}\n",
-        "#oct-wallpaper-layer{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:transparent;}\n",
+        "#oct-wallpaper-layer{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#080808;}\n",
         "#oct-wallpaper-layer img,#oct-wallpaper-layer video{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;transform:scale(1.02);}\n",
+        "#oct-wallpaper-layer iframe{position:absolute;top:50%;left:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);border:0;pointer-events:none;transform:translate(-50%,-50%) scale(1.06);}\n",
+        "#oct-wallpaper-scrim{position:absolute;inset:0;pointer-events:none;background:#080808;}\n",
         "html.oct-has-wallpaper,html.oct-has-wallpaper body{background:transparent !important;}\n",
-        "html.oct-has-wallpaper #root{position:relative;z-index:1;}\n",
+        "html.oct-has-wallpaper #root{position:relative;z-index:1;background:transparent !important;}\n",
         ".oct-wrap{padding:24px 28px 48px;max-width:780px;display:flex;flex-direction:column;gap:18px;color:var(--text-base,#e8ddcb);}\n",
         ".oct-h1{font-size:20px;font-weight:600;margin:0;color:var(--text-strong,#fff);}\n",
         ".oct-sub{font-size:13px;color:var(--text-weak,#9a8b74);margin:4px 0 0;}\n",
@@ -297,6 +301,28 @@ function isVideoSource(url, mime) {{
   if (m.startsWith('video/')) return true;
   const clean = String(url || '').split('?')[0].split('#')[0].toLowerCase();
   return /\.(mp4|webm|ogg|mov)$/.test(clean);
+}}
+
+function extractYouTubeId(url) {{
+  const s = String(url || '').trim();
+  const patterns = [
+    /(?:youtube\.com\/watch\?[^#]*v=|youtu\.be\/|youtube\.com\/shorts\/|youtube\.com\/embed\/|youtube-nocookie\.com\/embed\/)([A-Za-z0-9_-]{{11}})/i,
+  ];
+  for (let i = 0; i < patterns.length; i++) {{
+    const m = s.match(patterns[i]);
+    if (m && m[1]) return m[1];
+  }}
+  return null;
+}}
+
+function youtubeEmbedUrl(id) {{
+  return (
+    'https://www.youtube-nocookie.com/embed/' +
+    id +
+    '?autoplay=1&mute=1&loop=1&playlist=' +
+    id +
+    '&controls=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&disablekb=1'
+  );
 }}
 
 // IndexedDB blob storage for large local images, animated GIFs, WebPs, and MP4/WebM videos.
@@ -527,31 +553,28 @@ function customLiveOverrideCss(pluginPrefix, flat) {{
 
 function wallpaperTranslucentCss(wp, hasActiveMedia) {{
   if (!wp.enabled || !hasActiveMedia) return '';
-  const basePct = Math.round(clampNum(wp.surfaceOpacity, 0.15, 0.98, 0.78) * 100);
-  const panelPct = Math.min(98, basePct + 6);
-  const raisedPct = Math.min(98, basePct + 12);
+  const panelPct = Math.round(clampNum(wp.surfaceOpacity, 0.15, 0.96, 0.72) * 100);
+  const raisedPct = Math.min(96, panelPct + 8);
   return (
     'html.oct-has-wallpaper:root{{' +
-    '--oct-base-tint:color-mix(in srgb,var(--v2-grey-1100,#12100e) ' + basePct + '%,transparent);' +
-    '--oct-deep-tint:color-mix(in srgb,var(--v2-grey-1200,#080808) ' + basePct + '%,transparent);' +
     '--oct-layer1-tint:color-mix(in srgb,var(--v2-grey-1000,#1a1712) ' + panelPct + '%,transparent);' +
     '--oct-layer2-tint:color-mix(in srgb,var(--v2-grey-900,#262019) ' + raisedPct + '%,transparent);' +
-    '--v2-background-bg-base:var(--oct-base-tint) !important;' +
-    '--v2-background-bg-deep:var(--oct-deep-tint) !important;' +
+    '--v2-background-bg-base:transparent !important;' +
+    '--v2-background-bg-deep:transparent !important;' +
     '--v2-background-bg-layer-01:var(--oct-layer1-tint) !important;' +
     '--v2-background-bg-layer-02:var(--oct-layer2-tint) !important;' +
-    '--background-base:var(--oct-base-tint) !important;' +
-    '--background-strong:var(--oct-deep-tint) !important;' +
+    '--background-base:transparent !important;' +
+    '--background-strong:transparent !important;' +
     '--background-weak:var(--oct-layer1-tint) !important;' +
     '--surface-base:var(--oct-layer1-tint) !important;' +
     '--surface-raised-base:var(--oct-layer2-tint) !important;' +
     '}}\n' +
     'html.oct-has-wallpaper[data-color-scheme="light"]:root{{' +
-    '--oct-base-tint:color-mix(in srgb,var(--v2-grey-50,#fafafa) ' + basePct + '%,transparent);' +
-    '--oct-deep-tint:color-mix(in srgb,var(--v2-grey-100,#f2f2f2) ' + basePct + '%,transparent);' +
     '--oct-layer1-tint:color-mix(in srgb,var(--v2-grey-100,#f2f2f2) ' + panelPct + '%,transparent);' +
     '--oct-layer2-tint:color-mix(in srgb,var(--v2-grey-200,#eaeaea) ' + raisedPct + '%,transparent);' +
-    '}}\n'
+    '}}\n' +
+    'html.oct-has-wallpaper[data-color-scheme="light"] #oct-wallpaper-layer,' +
+    'html.oct-has-wallpaper[data-color-scheme="light"] #oct-wallpaper-scrim{{background:#fafafa;}}\n'
   );
 }}
 
@@ -597,31 +620,51 @@ const definition = {{
           if (document.body.firstChild) document.body.insertBefore(layer, document.body.firstChild);
           else document.body.appendChild(layer);
         }}
-        const wantVideo = isVideoSource(mediaUrl, wp.mime);
-        const curTag = layer.firstChild && layer.firstChild.tagName ? layer.firstChild.tagName.toLowerCase() : '';
-        let el = layer.firstChild;
-        if (!el || (wantVideo && curTag !== 'video') || (!wantVideo && curTag !== 'img')) {{
+        const ytId = extractYouTubeId(mediaUrl);
+        const wantTag = ytId ? 'iframe' : isVideoSource(mediaUrl, wp.mime) ? 'video' : 'img';
+        const targetSrc = ytId ? youtubeEmbedUrl(ytId) : mediaUrl;
+        const curEl = layer.firstChild;
+        const curTag = curEl && curEl.tagName ? curEl.tagName.toLowerCase() : '';
+        let el = curEl;
+        if (!el || curTag !== wantTag) {{
           while (layer.firstChild) layer.removeChild(layer.firstChild);
-          el = document.createElement(wantVideo ? 'video' : 'img');
-          if (wantVideo) {{
+          el = document.createElement(wantTag);
+          if (wantTag === 'video') {{
             el.autoplay = true;
             el.loop = true;
             el.muted = true;
             el.playsInline = true;
+          }} else if (wantTag === 'iframe') {{
+            el.setAttribute('allow', 'autoplay; encrypted-media');
+            el.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+            el.setAttribute('tabindex', '-1');
           }} else {{
             el.alt = '';
           }}
+          el.addEventListener('error', () => {{
+            const msgEl = document.getElementById('oct-wp-status');
+            if (msgEl) msgEl.textContent = ctx.t('wp.err');
+          }});
           layer.appendChild(el);
         }}
-        if (el.src !== mediaUrl) {{
-          el.src = mediaUrl;
-          if (wantVideo && typeof el.play === 'function') {{
+        if (el.src !== targetSrc) {{
+          el.src = targetSrc;
+          if (wantTag === 'video' && typeof el.play === 'function') {{
             try {{ el.play().catch(() => {{}}); }} catch (_) {{}}
           }}
         }}
-        el.style.opacity = String(clampNum(wp.opacity, 0.05, 1, 0.55));
-        el.style.objectFit = wp.fit || 'cover';
+        el.style.opacity = '1';
+        if (wantTag !== 'iframe') el.style.objectFit = wp.fit || 'cover';
         el.style.filter = wp.blur > 0 ? ('blur(' + wp.blur + 'px)') : 'none';
+
+        // Single non-stacking scrim overlay controlled by wp.opacity
+        let scrim = document.getElementById('oct-wallpaper-scrim');
+        if (!scrim) {{
+          scrim = document.createElement('div');
+          scrim.id = 'oct-wallpaper-scrim';
+          layer.appendChild(scrim);
+        }}
+        scrim.style.opacity = String(1 - clampNum(wp.opacity, 0.05, 1, 0.55));
       }};
       if (document.body) mount();
       else document.addEventListener('DOMContentLoaded', mount, {{ once: true }});
@@ -788,6 +831,7 @@ const definition = {{
           wpSec.appendChild(wpHead);
 
           const wpStatus = document.createElement('span');
+          wpStatus.id = 'oct-wp-status';
           wpStatus.className = 'oct-msg';
           const curWp = wpState();
           wpStatus.textContent =

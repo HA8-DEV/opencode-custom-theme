@@ -15,7 +15,7 @@ const BUILTIN_PRESETS = [{"id":"ember","name":"Ember","bg":"#12100e","panel":"#1
   {"id":"midnight-jade","name":"Midnight Jade","bg":"#0b1210","panel":"#111b18","element":"#192823","text":"#ddeee7","muted":"#7fa397","primary":"#38d9a9","accent":"#63e6be","success":"#51cf66","warning":"#ffd43b","error":"#ff6b6b","info":"#4dabf7","border":"#243b34"},
   {"id":"nordic-frost","name":"Nordic Frost","bg":"#0f141c","panel":"#151c27","element":"#1e2838","text":"#e2ebf5","muted":"#889bb3","primary":"#66d9ef","accent":"#81a1c1","success":"#a3be8c","warning":"#ebcb8b","error":"#bf616a","info":"#88c0d0","border":"#2b384d"},
   {"id":"sakura-dusk","name":"Sakura Dusk","bg":"#141019","panel":"#1d1724","element":"#292033","text":"#efe4f7","muted":"#a391b5","primary":"#f78fb3","accent":"#c792ea","success":"#8ce99a","warning":"#ffe066","error":"#ff6b81","info":"#74c0fc","border":"#3c2e4a"}];
-const POLISH_CSS = "/* opencode-custom-theme polish, wallpaper layer & settings layout */\n:root[data-theme^='opencode-custom-theme:'] *::-webkit-scrollbar{width:8px;height:8px;}\n:root[data-theme^='opencode-custom-theme:'] *::-webkit-scrollbar-thumb{background:var(--border-base,rgba(255,255,255,.16));border-radius:4px;}\n:root[data-theme^='opencode-custom-theme:'] *::-webkit-scrollbar-thumb:hover{background:var(--border-selected,rgba(255,180,84,.55));}\n:root[data-theme^='opencode-custom-theme:'] ::selection{background:color-mix(in srgb,var(--border-selected,#ffb454) 30%,transparent);}\n#oct-wallpaper-layer{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:transparent;}\n#oct-wallpaper-layer img,#oct-wallpaper-layer video{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;transform:scale(1.02);}\nhtml.oct-has-wallpaper,html.oct-has-wallpaper body{background:transparent !important;}\nhtml.oct-has-wallpaper #root{position:relative;z-index:1;}\n.oct-wrap{padding:24px 28px 48px;max-width:780px;display:flex;flex-direction:column;gap:18px;color:var(--text-base,#e8ddcb);}\n.oct-h1{font-size:20px;font-weight:600;margin:0;color:var(--text-strong,#fff);}\n.oct-sub{font-size:13px;color:var(--text-weak,#9a8b74);margin:4px 0 0;}\n.oct-section{background:var(--surface-base,rgba(255,255,255,.03));border:1px solid var(--border-base,rgba(255,255,255,.1));border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;}\n.oct-row-head{display:flex;align-items:center;justify-content:space-between;gap:12px;}\n.oct-label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-weak,#9a8b74);}\n.oct-toggle{display:inline-flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;user-select:none;}\n.oct-presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px;}\n.oct-preset{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:8px;border:1px solid var(--border-base,rgba(255,255,255,.12));background:var(--background-base,transparent);color:var(--text-base,inherit);cursor:pointer;font-size:13px;text-align:left;}\n.oct-preset:hover{border-color:var(--border-selected,#ffb454);}\n.oct-dots{display:inline-flex;gap:3px;flex-shrink:0;}\n.oct-dot{width:10px;height:10px;border-radius:50%;border:1px solid rgba(255,255,255,.18);}\n.oct-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;}\n.oct-field{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:8px;border:1px solid var(--border-base,rgba(255,255,255,.1));background:var(--background-base,rgba(0,0,0,.15));font-size:13px;}\n.oct-inputs{display:flex;align-items:center;gap:6px;}\n.oct-color{width:30px;height:24px;border:none;background:none;padding:0;cursor:pointer;}\n.oct-hex{width:76px;padding:3px 6px;border-radius:5px;border:1px solid var(--border-base,rgba(255,255,255,.14));background:transparent;color:inherit;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;}\n.oct-input{padding:7px 10px;border-radius:6px;border:1px solid var(--border-base,rgba(255,255,255,.14));background:var(--background-base,rgba(0,0,0,.18));color:inherit;font-size:13px;}\n.oct-name{width:220px;}\n.oct-url{flex:1;min-width:200px;}\n.oct-sliders{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;}\n.oct-slider-box{display:flex;flex-direction:column;gap:4px;font-size:12px;padding:8px 10px;border-radius:8px;border:1px solid var(--border-base,rgba(255,255,255,.1));background:var(--background-base,rgba(0,0,0,.15));}\n.oct-slider-top{display:flex;justify-content:space-between;align-items:center;}\n.oct-range{width:100%;accent-color:var(--border-selected,#ffb454);cursor:pointer;}\n.oct-select{padding:5px 8px;border-radius:6px;border:1px solid var(--border-base,rgba(255,255,255,.16));background:var(--background-base,#12100e);color:inherit;font-size:12px;}\n.oct-textarea{width:100%;min-height:170px;resize:vertical;padding:10px 12px;border-radius:8px;border:1px solid var(--border-base,rgba(255,255,255,.16));background:var(--background-base,rgba(0,0,0,.22));color:inherit;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.5;box-sizing:border-box;}\n.oct-snippets{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;}\n.oct-chip{padding:4px 9px;border-radius:999px;border:1px solid var(--border-base,rgba(255,255,255,.14));background:transparent;color:inherit;font-size:11px;cursor:pointer;}\n.oct-chip:hover{border-color:var(--border-selected,#ffb454);}\n.oct-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}\n.oct-btn{padding:7px 14px;border-radius:7px;border:1px solid var(--border-base,rgba(255,255,255,.16));background:transparent;color:inherit;cursor:pointer;font-size:13px;font-weight:500;}\n.oct-btn:hover{border-color:var(--border-selected,#ffb454);}\n.oct-btn-primary{background:var(--border-selected,#ffb454);color:#12100e;border-color:transparent;font-weight:600;}\n.oct-msg{font-size:12px;color:var(--border-selected,#ffb454);}\n";
+const POLISH_CSS = "/* opencode-custom-theme polish, wallpaper layer & settings layout */\n:root[data-theme^='opencode-custom-theme:'] *::-webkit-scrollbar{width:8px;height:8px;}\n:root[data-theme^='opencode-custom-theme:'] *::-webkit-scrollbar-thumb{background:var(--border-base,rgba(255,255,255,.16));border-radius:4px;}\n:root[data-theme^='opencode-custom-theme:'] *::-webkit-scrollbar-thumb:hover{background:var(--border-selected,rgba(255,180,84,.55));}\n:root[data-theme^='opencode-custom-theme:'] ::selection{background:color-mix(in srgb,var(--border-selected,#ffb454) 30%,transparent);}\n#oct-wallpaper-layer{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#080808;}\n#oct-wallpaper-layer img,#oct-wallpaper-layer video{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;transform:scale(1.02);}\n#oct-wallpaper-layer iframe{position:absolute;top:50%;left:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);border:0;pointer-events:none;transform:translate(-50%,-50%) scale(1.06);}\n#oct-wallpaper-scrim{position:absolute;inset:0;pointer-events:none;background:#080808;}\nhtml.oct-has-wallpaper,html.oct-has-wallpaper body{background:transparent !important;}\nhtml.oct-has-wallpaper #root{position:relative;z-index:1;background:transparent !important;}\n.oct-wrap{padding:24px 28px 48px;max-width:780px;display:flex;flex-direction:column;gap:18px;color:var(--text-base,#e8ddcb);}\n.oct-h1{font-size:20px;font-weight:600;margin:0;color:var(--text-strong,#fff);}\n.oct-sub{font-size:13px;color:var(--text-weak,#9a8b74);margin:4px 0 0;}\n.oct-section{background:var(--surface-base,rgba(255,255,255,.03));border:1px solid var(--border-base,rgba(255,255,255,.1));border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;}\n.oct-row-head{display:flex;align-items:center;justify-content:space-between;gap:12px;}\n.oct-label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-weak,#9a8b74);}\n.oct-toggle{display:inline-flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;user-select:none;}\n.oct-presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px;}\n.oct-preset{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:8px;border:1px solid var(--border-base,rgba(255,255,255,.12));background:var(--background-base,transparent);color:var(--text-base,inherit);cursor:pointer;font-size:13px;text-align:left;}\n.oct-preset:hover{border-color:var(--border-selected,#ffb454);}\n.oct-dots{display:inline-flex;gap:3px;flex-shrink:0;}\n.oct-dot{width:10px;height:10px;border-radius:50%;border:1px solid rgba(255,255,255,.18);}\n.oct-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;}\n.oct-field{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:8px;border:1px solid var(--border-base,rgba(255,255,255,.1));background:var(--background-base,rgba(0,0,0,.15));font-size:13px;}\n.oct-inputs{display:flex;align-items:center;gap:6px;}\n.oct-color{width:30px;height:24px;border:none;background:none;padding:0;cursor:pointer;}\n.oct-hex{width:76px;padding:3px 6px;border-radius:5px;border:1px solid var(--border-base,rgba(255,255,255,.14));background:transparent;color:inherit;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;}\n.oct-input{padding:7px 10px;border-radius:6px;border:1px solid var(--border-base,rgba(255,255,255,.14));background:var(--background-base,rgba(0,0,0,.18));color:inherit;font-size:13px;}\n.oct-name{width:220px;}\n.oct-url{flex:1;min-width:200px;}\n.oct-sliders{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;}\n.oct-slider-box{display:flex;flex-direction:column;gap:4px;font-size:12px;padding:8px 10px;border-radius:8px;border:1px solid var(--border-base,rgba(255,255,255,.1));background:var(--background-base,rgba(0,0,0,.15));}\n.oct-slider-top{display:flex;justify-content:space-between;align-items:center;}\n.oct-range{width:100%;accent-color:var(--border-selected,#ffb454);cursor:pointer;}\n.oct-select{padding:5px 8px;border-radius:6px;border:1px solid var(--border-base,rgba(255,255,255,.16));background:var(--background-base,#12100e);color:inherit;font-size:12px;}\n.oct-textarea{width:100%;min-height:170px;resize:vertical;padding:10px 12px;border-radius:8px;border:1px solid var(--border-base,rgba(255,255,255,.16));background:var(--background-base,rgba(0,0,0,.22));color:inherit;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.5;box-sizing:border-box;}\n.oct-snippets{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;}\n.oct-chip{padding:4px 9px;border-radius:999px;border:1px solid var(--border-base,rgba(255,255,255,.14));background:transparent;color:inherit;font-size:11px;cursor:pointer;}\n.oct-chip:hover{border-color:var(--border-selected,#ffb454);}\n.oct-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}\n.oct-btn{padding:7px 14px;border-radius:7px;border:1px solid var(--border-base,rgba(255,255,255,.16));background:transparent;color:inherit;cursor:pointer;font-size:13px;font-weight:500;}\n.oct-btn:hover{border-color:var(--border-selected,#ffb454);}\n.oct-btn-primary{background:var(--border-selected,#ffb454);color:#12100e;border-color:transparent;font-weight:600;}\n.oct-msg{font-size:12px;color:var(--border-selected,#ffb454);}\n";
 
 const CUSTOM_STORAGE_KEY = 'opencode-custom-theme:custom-v1';
 const CSS_STORAGE_KEY = 'opencode-custom-theme:css-v1';
@@ -91,6 +91,28 @@ function isVideoSource(url, mime) {
   if (m.startsWith('video/')) return true;
   const clean = String(url || '').split('?')[0].split('#')[0].toLowerCase();
   return /\.(mp4|webm|ogg|mov)$/.test(clean);
+}
+
+function extractYouTubeId(url) {
+  const s = String(url || '').trim();
+  const patterns = [
+    /(?:youtube\.com\/watch\?[^#]*v=|youtu\.be\/|youtube\.com\/shorts\/|youtube\.com\/embed\/|youtube-nocookie\.com\/embed\/)([A-Za-z0-9_-]{11})/i,
+  ];
+  for (let i = 0; i < patterns.length; i++) {
+    const m = s.match(patterns[i]);
+    if (m && m[1]) return m[1];
+  }
+  return null;
+}
+
+function youtubeEmbedUrl(id) {
+  return (
+    'https://www.youtube-nocookie.com/embed/' +
+    id +
+    '?autoplay=1&mute=1&loop=1&playlist=' +
+    id +
+    '&controls=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&disablekb=1'
+  );
 }
 
 // IndexedDB blob storage for large local images, animated GIFs, WebPs, and MP4/WebM videos.
@@ -321,38 +343,35 @@ function customLiveOverrideCss(pluginPrefix, flat) {
 
 function wallpaperTranslucentCss(wp, hasActiveMedia) {
   if (!wp.enabled || !hasActiveMedia) return '';
-  const basePct = Math.round(clampNum(wp.surfaceOpacity, 0.15, 0.98, 0.78) * 100);
-  const panelPct = Math.min(98, basePct + 6);
-  const raisedPct = Math.min(98, basePct + 12);
+  const panelPct = Math.round(clampNum(wp.surfaceOpacity, 0.15, 0.96, 0.72) * 100);
+  const raisedPct = Math.min(96, panelPct + 8);
   return (
     'html.oct-has-wallpaper:root{' +
-    '--oct-base-tint:color-mix(in srgb,var(--v2-grey-1100,#12100e) ' + basePct + '%,transparent);' +
-    '--oct-deep-tint:color-mix(in srgb,var(--v2-grey-1200,#080808) ' + basePct + '%,transparent);' +
     '--oct-layer1-tint:color-mix(in srgb,var(--v2-grey-1000,#1a1712) ' + panelPct + '%,transparent);' +
     '--oct-layer2-tint:color-mix(in srgb,var(--v2-grey-900,#262019) ' + raisedPct + '%,transparent);' +
-    '--v2-background-bg-base:var(--oct-base-tint) !important;' +
-    '--v2-background-bg-deep:var(--oct-deep-tint) !important;' +
+    '--v2-background-bg-base:transparent !important;' +
+    '--v2-background-bg-deep:transparent !important;' +
     '--v2-background-bg-layer-01:var(--oct-layer1-tint) !important;' +
     '--v2-background-bg-layer-02:var(--oct-layer2-tint) !important;' +
-    '--background-base:var(--oct-base-tint) !important;' +
-    '--background-strong:var(--oct-deep-tint) !important;' +
+    '--background-base:transparent !important;' +
+    '--background-strong:transparent !important;' +
     '--background-weak:var(--oct-layer1-tint) !important;' +
     '--surface-base:var(--oct-layer1-tint) !important;' +
     '--surface-raised-base:var(--oct-layer2-tint) !important;' +
     '}\n' +
     'html.oct-has-wallpaper[data-color-scheme="light"]:root{' +
-    '--oct-base-tint:color-mix(in srgb,var(--v2-grey-50,#fafafa) ' + basePct + '%,transparent);' +
-    '--oct-deep-tint:color-mix(in srgb,var(--v2-grey-100,#f2f2f2) ' + basePct + '%,transparent);' +
     '--oct-layer1-tint:color-mix(in srgb,var(--v2-grey-100,#f2f2f2) ' + panelPct + '%,transparent);' +
     '--oct-layer2-tint:color-mix(in srgb,var(--v2-grey-200,#eaeaea) ' + raisedPct + '%,transparent);' +
-    '}\n'
+    '}\n' +
+    'html.oct-has-wallpaper[data-color-scheme="light"] #oct-wallpaper-layer,' +
+    'html.oct-has-wallpaper[data-color-scheme="light"] #oct-wallpaper-scrim{background:#fafafa;}\n'
   );
 }
 
 const definition = {
   i18n: {
-    en: {"cycle.title":"Cycle Custom Theme","cycle.desc":"Switch to the next opencode-custom-theme preset","wp.toggle.title":"Toggle Background Wallpaper","wp.toggle.desc":"Show or hide the custom image/GIF/video wallpaper","group":"Custom Theme","settings.title":"Custom Theme","settings.desc":"Customize colors, background wallpaper (image / GIF / video), and custom CSS live","settings.presets":"Presets","settings.editor":"Live Color Palette Editor","settings.name":"Theme Name","settings.apply":"Apply Custom Theme","settings.reset":"Reset","settings.export":"Copy JSON","settings.import":"Import JSON","settings.copied":"Copied!","settings.applied":"Applied!","settings.hint":"Changes update live when Custom is active. You can also define themes, background, and css in opencode.jsonc plugin options.","wp.section":"Background Wallpaper (Image / Animated GIF / Video)","wp.upload":"Choose Local File (PNG/JPG/GIF/WebP/MP4/WebM)","wp.url.placeholder":"Or paste direct image / GIF / MP4 / WebM URL (https://...)","wp.url.apply":"Use URL","wp.clear":"Remove Wallpaper","wp.enable":"Enable wallpaper","wp.opacity":"Wallpaper Opacity","wp.surface":"Panel Opacity (Darkness)","wp.blur":"Wallpaper Blur","wp.fit":"Fit Mode","wp.saved":"Wallpaper saved!","wp.removed":"Wallpaper removed","wp.none":"No wallpaper selected","css.section":"Custom CSS","css.enable":"Enable custom CSS","css.placeholder":"/* Write any custom CSS here (Ctrl+Enter to apply) */\n:root { --radius-md: 10px; }","css.apply":"Apply CSS","css.clear":"Clear CSS","css.snippets":"Starter Snippets:","css.applied":"CSS applied!","field.primary":"Primary Accent","field.bg":"Background","field.panel":"Panel Surface","field.element":"Elevated Element","field.text":"Text","field.muted":"Muted Text","field.accent":"Secondary Accent","field.border":"Border","pick.ember.title":"Apply Theme: Ember","pick.crimson-noir.title":"Apply Theme: Crimson Noir","pick.midnight-jade.title":"Apply Theme: Midnight Jade","pick.nordic-frost.title":"Apply Theme: Nordic Frost","pick.sakura-dusk.title":"Apply Theme: Sakura Dusk"},
-    vi: {"cycle.title":"Đổi giao diện tùy chỉnh","cycle.desc":"Chuyển sang preset tiếp theo của opencode-custom-theme","wp.toggle.title":"Bật/tắt ảnh nền tùy chỉnh","wp.toggle.desc":"Hiện hoặc ẩn ảnh nền / GIF động / video nền","group":"Giao diện tùy chỉnh","settings.title":"Giao diện tùy chỉnh","settings.desc":"Tùy chỉnh màu sắc, hình nền (ảnh tĩnh / GIF / WebP / video) và CSS tự viết trực tiếp","settings.presets":"Bộ màu có sẵn","settings.editor":"Trình chỉnh màu trực tiếp","settings.name":"Tên theme","settings.apply":"Áp dụng theme tùy chỉnh","settings.reset":"Đặt lại","settings.export":"Sao chép JSON","settings.import":"Nhập JSON","settings.copied":"Đã chép!","settings.applied":"Đã áp dụng!","settings.hint":"Màu cập nhật trực tiếp khi chọn Custom. Có thể cấu hình thêm themes, background và css trong opencode.jsonc.","wp.section":"Hình nền (Ảnh tĩnh / Ảnh động GIF / WebP / Video MP4, WebM)","wp.upload":"Chọn file từ máy (PNG/JPG/GIF/WebP/MP4/WebM)","wp.url.placeholder":"Hoặc dán link ảnh / GIF / video (https://...)","wp.url.apply":"Dùng link","wp.clear":"Xóa hình nền","wp.enable":"Bật hình nền","wp.opacity":"Độ rõ hình nền","wp.surface":"Độ đậm nền UI (để dễ đọc chữ)","wp.blur":"Độ mờ (Blur)","wp.fit":"Kiểu hiển thị","wp.saved":"Đã lưu hình nền!","wp.removed":"Đã xóa hình nền","wp.none":"Chưa chọn hình nền","css.section":"CSS tự viết (Custom CSS)","css.enable":"Bật Custom CSS","css.placeholder":"/* Viết CSS tùy chỉnh tại đây (Ctrl+Enter để áp dụng) */\n:root { --radius-md: 10px; }","css.apply":"Áp dụng CSS","css.clear":"Xóa CSS","css.snippets":"Mẫu CSS nhanh:","css.applied":"Đã áp dụng CSS!","field.primary":"Màu chính","field.bg":"Nền chính","field.panel":"Nền panel","field.element":"Nền thẻ / nút","field.text":"Màu chữ","field.muted":"Chữ phụ","field.accent":"Điểm nhấn","field.border":"Viền","pick.ember.title":"Áp dụng giao diện: Ember","pick.crimson-noir.title":"Áp dụng giao diện: Crimson Noir","pick.midnight-jade.title":"Áp dụng giao diện: Midnight Jade","pick.nordic-frost.title":"Áp dụng giao diện: Nordic Frost","pick.sakura-dusk.title":"Áp dụng giao diện: Sakura Dusk"},
+    en: {"cycle.title":"Cycle Custom Theme","cycle.desc":"Switch to the next opencode-custom-theme preset","wp.toggle.title":"Toggle Background Wallpaper","wp.toggle.desc":"Show or hide the custom image/GIF/video wallpaper","group":"Custom Theme","settings.title":"Custom Theme","settings.desc":"Customize colors, background wallpaper (image / GIF / video), and custom CSS live","settings.presets":"Presets","settings.editor":"Live Color Palette Editor","settings.name":"Theme Name","settings.apply":"Apply Custom Theme","settings.reset":"Reset","settings.export":"Copy JSON","settings.import":"Import JSON","settings.copied":"Copied!","settings.applied":"Applied!","settings.hint":"Changes update live when Custom is active. You can also define themes, background, and css in opencode.jsonc plugin options.","wp.section":"Background Wallpaper (Image / GIF / Video / YouTube)","wp.upload":"Choose Local File (PNG/JPG/GIF/WebP/MP4/WebM)","wp.url.placeholder":"Paste image / GIF / MP4 / WebM or YouTube URL (https://...)","wp.url.apply":"Use URL","wp.clear":"Remove Wallpaper","wp.enable":"Enable wallpaper","wp.opacity":"Wallpaper Brightness / Visibility","wp.surface":"Card & Panel Opacity","wp.blur":"Wallpaper Blur","wp.fit":"Fit Mode","wp.saved":"Wallpaper active!","wp.removed":"Wallpaper removed","wp.err":"Could not load URL — use a direct image/GIF/MP4 link, a YouTube link, or Choose Local File.","wp.none":"No wallpaper selected","css.section":"Custom CSS","css.enable":"Enable custom CSS","css.placeholder":"/* Write any custom CSS here (Ctrl+Enter to apply) */\n:root { --radius-md: 10px; }","css.apply":"Apply CSS","css.clear":"Clear CSS","css.snippets":"Starter Snippets:","css.applied":"CSS applied!","field.primary":"Primary Accent","field.bg":"Background","field.panel":"Panel Surface","field.element":"Elevated Element","field.text":"Text","field.muted":"Muted Text","field.accent":"Secondary Accent","field.border":"Border","pick.ember.title":"Apply Theme: Ember","pick.crimson-noir.title":"Apply Theme: Crimson Noir","pick.midnight-jade.title":"Apply Theme: Midnight Jade","pick.nordic-frost.title":"Apply Theme: Nordic Frost","pick.sakura-dusk.title":"Apply Theme: Sakura Dusk"},
+    vi: {"cycle.title":"Đổi giao diện tùy chỉnh","cycle.desc":"Chuyển sang preset tiếp theo của opencode-custom-theme","wp.toggle.title":"Bật/tắt ảnh nền tùy chỉnh","wp.toggle.desc":"Hiện hoặc ẩn ảnh nền / GIF động / video nền","group":"Giao diện tùy chỉnh","settings.title":"Giao diện tùy chỉnh","settings.desc":"Tùy chỉnh màu sắc, hình nền (ảnh tĩnh / GIF / WebP / video) và CSS tự viết trực tiếp","settings.presets":"Bộ màu có sẵn","settings.editor":"Trình chỉnh màu trực tiếp","settings.name":"Tên theme","settings.apply":"Áp dụng theme tùy chỉnh","settings.reset":"Đặt lại","settings.export":"Sao chép JSON","settings.import":"Nhập JSON","settings.copied":"Đã chép!","settings.applied":"Đã áp dụng!","settings.hint":"Màu cập nhật trực tiếp khi chọn Custom. Có thể cấu hình thêm themes, background và css trong opencode.jsonc.","wp.section":"Hình nền (Ảnh tĩnh / GIF động / Video MP4, WebM / YouTube)","wp.upload":"Chọn file từ máy (PNG/JPG/GIF/WebP/MP4/WebM)","wp.url.placeholder":"Dán link ảnh / GIF / MP4 / WebM hoặc link YouTube (https://...)","wp.url.apply":"Dùng link","wp.clear":"Xóa hình nền","wp.enable":"Bật hình nền","wp.opacity":"Độ rõ hình nền","wp.surface":"Độ đậm thẻ & panel","wp.blur":"Độ mờ (Blur)","wp.fit":"Kiểu hiển thị","wp.saved":"Đã bật hình nền!","wp.removed":"Đã xóa hình nền","wp.err":"Không tải được link này — hãy dùng link ảnh/GIF/MP4 trực tiếp, link YouTube, hoặc chọn file từ máy.","wp.none":"Chưa chọn hình nền","css.section":"CSS tự viết (Custom CSS)","css.enable":"Bật Custom CSS","css.placeholder":"/* Viết CSS tùy chỉnh tại đây (Ctrl+Enter để áp dụng) */\n:root { --radius-md: 10px; }","css.apply":"Áp dụng CSS","css.clear":"Xóa CSS","css.snippets":"Mẫu CSS nhanh:","css.applied":"Đã áp dụng CSS!","field.primary":"Màu chính","field.bg":"Nền chính","field.panel":"Nền panel","field.element":"Nền thẻ / nút","field.text":"Màu chữ","field.muted":"Chữ phụ","field.accent":"Điểm nhấn","field.border":"Viền","pick.ember.title":"Áp dụng giao diện: Ember","pick.crimson-noir.title":"Áp dụng giao diện: Crimson Noir","pick.midnight-jade.title":"Áp dụng giao diện: Midnight Jade","pick.nordic-frost.title":"Áp dụng giao diện: Nordic Frost","pick.sakura-dusk.title":"Áp dụng giao diện: Sakura Dusk"},
   },
   setup(ctx) {
     const pluginPrefix = (ctx && ctx.id ? ctx.id : 'opencode-custom-theme') + ':';
@@ -391,31 +410,51 @@ const definition = {
           if (document.body.firstChild) document.body.insertBefore(layer, document.body.firstChild);
           else document.body.appendChild(layer);
         }
-        const wantVideo = isVideoSource(mediaUrl, wp.mime);
-        const curTag = layer.firstChild && layer.firstChild.tagName ? layer.firstChild.tagName.toLowerCase() : '';
-        let el = layer.firstChild;
-        if (!el || (wantVideo && curTag !== 'video') || (!wantVideo && curTag !== 'img')) {
+        const ytId = extractYouTubeId(mediaUrl);
+        const wantTag = ytId ? 'iframe' : isVideoSource(mediaUrl, wp.mime) ? 'video' : 'img';
+        const targetSrc = ytId ? youtubeEmbedUrl(ytId) : mediaUrl;
+        const curEl = layer.firstChild;
+        const curTag = curEl && curEl.tagName ? curEl.tagName.toLowerCase() : '';
+        let el = curEl;
+        if (!el || curTag !== wantTag) {
           while (layer.firstChild) layer.removeChild(layer.firstChild);
-          el = document.createElement(wantVideo ? 'video' : 'img');
-          if (wantVideo) {
+          el = document.createElement(wantTag);
+          if (wantTag === 'video') {
             el.autoplay = true;
             el.loop = true;
             el.muted = true;
             el.playsInline = true;
+          } else if (wantTag === 'iframe') {
+            el.setAttribute('allow', 'autoplay; encrypted-media');
+            el.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+            el.setAttribute('tabindex', '-1');
           } else {
             el.alt = '';
           }
+          el.addEventListener('error', () => {
+            const msgEl = document.getElementById('oct-wp-status');
+            if (msgEl) msgEl.textContent = ctx.t('wp.err');
+          });
           layer.appendChild(el);
         }
-        if (el.src !== mediaUrl) {
-          el.src = mediaUrl;
-          if (wantVideo && typeof el.play === 'function') {
+        if (el.src !== targetSrc) {
+          el.src = targetSrc;
+          if (wantTag === 'video' && typeof el.play === 'function') {
             try { el.play().catch(() => {}); } catch (_) {}
           }
         }
-        el.style.opacity = String(clampNum(wp.opacity, 0.05, 1, 0.55));
-        el.style.objectFit = wp.fit || 'cover';
+        el.style.opacity = '1';
+        if (wantTag !== 'iframe') el.style.objectFit = wp.fit || 'cover';
         el.style.filter = wp.blur > 0 ? ('blur(' + wp.blur + 'px)') : 'none';
+
+        // Single non-stacking scrim overlay controlled by wp.opacity
+        let scrim = document.getElementById('oct-wallpaper-scrim');
+        if (!scrim) {
+          scrim = document.createElement('div');
+          scrim.id = 'oct-wallpaper-scrim';
+          layer.appendChild(scrim);
+        }
+        scrim.style.opacity = String(1 - clampNum(wp.opacity, 0.05, 1, 0.55));
       };
       if (document.body) mount();
       else document.addEventListener('DOMContentLoaded', mount, { once: true });
@@ -582,6 +621,7 @@ const definition = {
           wpSec.appendChild(wpHead);
 
           const wpStatus = document.createElement('span');
+          wpStatus.id = 'oct-wp-status';
           wpStatus.className = 'oct-msg';
           const curWp = wpState();
           wpStatus.textContent =
