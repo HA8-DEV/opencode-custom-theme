@@ -67,7 +67,7 @@ Open **Settings › Custom Theme** inside OpenCode Desktop:
 - **Background Wallpaper (Image / Animated GIF / WebP / Video)**:
   - Click **Choose Local File** to upload any local `PNG`, `JPG`, `GIF` (animated), `WebP` (static or animated), `MP4`, or `WebM` looping video — saved locally in IndexedDB (handles large files, persists across restarts).
   - Or paste any direct `https://...` image / GIF / video URL and click **Use URL**.
-  - Tune **Wallpaper Opacity**, **Panel Opacity (Darkness)** (controls how translucent OpenCode's surfaces become over the wallpaper), **Wallpaper Blur**, and **Fit Mode** (`cover` / `contain` / `fill`) live.
+  - Tune **Wallpaper Brightness**, **Card & Panel Opacity**, **Wallpaper Blur**, **Fit Mode** (`cover` / `contain` / `fill`), **Wallpaper Area** (*Chat area only (below tabs)* vs *Full window*), and **Boost text contrast** live.
   - Toggle wallpaper anytime from the Command Palette via **`Toggle Background Wallpaper`**.
 - **Live Custom CSS**:
   - Write any CSS in the **Custom CSS** editor and press `Ctrl+Enter` (or click **Apply CSS**) to see changes immediately.

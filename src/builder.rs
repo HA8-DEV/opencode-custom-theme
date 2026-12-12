@@ -86,6 +86,10 @@ pub fn render_gui_plugin_cjs(themes: &[ThemeDef]) -> String {
 \"wp.surface\":\"Card & Panel Opacity\",\
 \"wp.blur\":\"Wallpaper Blur\",\
 \"wp.fit\":\"Fit Mode\",\
+\"wp.scope\":\"Wallpaper Area\",\
+\"wp.scope.chat\":\"Chat area only (below tabs)\",\
+\"wp.scope.full\":\"Full window (including tabs)\",\
+\"wp.contrast\":\"Boost text contrast over wallpaper\",\
 \"wp.saved\":\"Wallpaper active!\",\
 \"wp.removed\":\"Wallpaper removed\",\
 \"wp.yt\":\"YouTube blocks desktop embeds (Error 153). Download the video as .mp4/.webm (or GIF) and click Choose Local File instead.\",\
@@ -135,6 +139,10 @@ pub fn render_gui_plugin_cjs(themes: &[ThemeDef]) -> String {
 \"wp.surface\":\"Độ đậm thẻ & panel\",\
 \"wp.blur\":\"Độ mờ (Blur)\",\
 \"wp.fit\":\"Kiểu hiển thị\",\
+\"wp.scope\":\"Vùng hiển thị hình nền\",\
+\"wp.scope.chat\":\"Chỉ khung chat (không lên thanh tab)\",\
+\"wp.scope.full\":\"Toàn cửa sổ (gồm cả thanh tab)\",\
+\"wp.contrast\":\"Tăng độ nét chữ trên hình nền\",\
 \"wp.saved\":\"Đã bật hình nền!\",\
 \"wp.removed\":\"Đã xóa hình nền\",\
 \"wp.yt\":\"YouTube chặn nhúng trên app desktop (Error 153). Hãy tải thành file .mp4/.webm (hoặc GIF) rồi bấm 'Chọn file từ máy'.\",\
@@ -477,10 +485,12 @@ function loadSavedWallpaper(optBg) {{
     url: '',
     fileName: '',
     mime: '',
-    opacity: 0.55,
-    surfaceOpacity: 0.78,
+    opacity: 0.45,
+    surfaceOpacity: 0.84,
     blur: 0,
     fit: 'cover',
+    scope: 'chat', // 'chat' (below titlebar/tabs) | 'full' (entire window)
+    textContrast: true,
   }};
   try {{
     const raw = window.localStorage.getItem(WP_STORAGE_KEY);
@@ -492,6 +502,8 @@ function loadSavedWallpaper(optBg) {{
         opacity: clampNum(p.opacity, 0.05, 1, base.opacity),
         surfaceOpacity: clampNum(p.surfaceOpacity, 0.15, 0.98, base.surfaceOpacity),
         blur: clampNum(p.blur, 0, 24, base.blur),
+        scope: p.scope === 'full' ? 'full' : 'chat',
+        textContrast: p.textContrast !== false,
       }};
     }}
   }} catch (_) {{}}
@@ -505,6 +517,8 @@ function loadSavedWallpaper(optBg) {{
       surfaceOpacity: clampNum(optBg.surfaceOpacity, 0.15, 0.98, base.surfaceOpacity),
       blur: clampNum(optBg.blur, 0, 24, base.blur),
       fit: optBg.fit || 'cover',
+      scope: optBg.scope === 'full' ? 'full' : 'chat',
+      textContrast: optBg.textContrast !== false,
     }};
   }}
   return base;
@@ -555,8 +569,47 @@ function customLiveOverrideCss(pluginPrefix, flat) {{
 
 function wallpaperTranslucentCss(wp, hasActiveMedia) {{
   if (!wp.enabled || !hasActiveMedia) return '';
-  const panelPct = Math.round(clampNum(wp.surfaceOpacity, 0.15, 0.96, 0.72) * 100);
-  const raisedPct = Math.min(96, panelPct + 8);
+  const panelPct = Math.round(clampNum(wp.surfaceOpacity, 0.15, 0.98, 0.84) * 100);
+  const raisedPct = Math.min(98, panelPct + 8);
+  const chatOnly = wp.scope !== 'full';
+  const contrastCss = wp.textContrast !== false
+    ? (
+      'html.oct-has-wallpaper:root{{' +
+      '--text-strong:#ffffff !important;' +
+      '--text-base:#f4eef8 !important;' +
+      '--text-weak:#d7cde0 !important;' +
+      '--v2-text-text-base:#f4eef8 !important;' +
+      '--v2-text-text-muted:#d2c7dc !important;' +
+      '}}\n' +
+      'html.oct-has-wallpaper[data-color-scheme="light"]:root{{' +
+      '--text-strong:#09090b !important;' +
+      '--text-base:#18181b !important;' +
+      '--text-weak:#3f3f46 !important;' +
+      '--v2-text-text-base:#18181b !important;' +
+      '--v2-text-text-muted:#3f3f46 !important;' +
+      '}}\n' +
+      'html.oct-has-wallpaper #root{{text-shadow:0 1px 2px rgba(0,0,0,.92),0 0 8px rgba(0,0,0,.65);}}\n' +
+      'html.oct-has-wallpaper[data-color-scheme="light"] #root{{text-shadow:0 1px 2px rgba(255,255,255,.9),0 0 8px rgba(255,255,255,.7);}}\n' +
+      'html.oct-has-wallpaper pre,html.oct-has-wallpaper code,html.oct-has-wallpaper input,html.oct-has-wallpaper textarea{{text-shadow:none;}}\n'
+    )
+    : '';
+  const titlebarSolidCss = chatOnly
+    ? (
+      'html.oct-has-wallpaper [data-slot="titlebar-v2"]{{' +
+      'background:var(--v2-grey-1200,#0d0b0e) !important;' +
+      'border-bottom:1px solid var(--border-base,rgba(255,255,255,.1));' +
+      'text-shadow:none !important;' +
+      '}}\n' +
+      'html.oct-has-wallpaper[data-color-scheme="light"] [data-slot="titlebar-v2"]{{' +
+      'background:var(--v2-grey-100,#f2f2f2) !important;' +
+      '}}\n' +
+      'html.oct-has-wallpaper body::before{{' +
+      'content:"";position:fixed;top:0;left:0;right:0;height:var(--oct-titlebar-h,36px);' +
+      'background:var(--v2-grey-1200,#0d0b0e);z-index:0;pointer-events:none;' +
+      '}}\n' +
+      'html.oct-has-wallpaper[data-color-scheme="light"] body::before{{background:var(--v2-grey-100,#f2f2f2);}}\n'
+    )
+    : '';
   return (
     'html.oct-has-wallpaper:root{{' +
     '--oct-layer1-tint:color-mix(in srgb,var(--v2-grey-1000,#1a1712) ' + panelPct + '%,transparent);' +
@@ -576,7 +629,9 @@ function wallpaperTranslucentCss(wp, hasActiveMedia) {{
     '--oct-layer2-tint:color-mix(in srgb,var(--v2-grey-200,#eaeaea) ' + raisedPct + '%,transparent);' +
     '}}\n' +
     'html.oct-has-wallpaper[data-color-scheme="light"] #oct-wallpaper-layer,' +
-    'html.oct-has-wallpaper[data-color-scheme="light"] #oct-wallpaper-scrim{{background:#fafafa;}}\n'
+    'html.oct-has-wallpaper[data-color-scheme="light"] #oct-wallpaper-scrim{{background:#fafafa;}}\n' +
+    titlebarSolidCss +
+    contrastCss
   );
 }}
 
@@ -654,6 +709,22 @@ const definition = {{
         el.style.objectFit = wp.fit || 'cover';
         el.style.filter = wp.blur > 0 ? ('blur(' + wp.blur + 'px)') : 'none';
 
+        // Position wallpaper layer: below titlebar/tabs in 'chat' mode, or full-bleed in 'full' mode
+        let topPx = 0;
+        if (wp.scope !== 'full') {{
+          const tb = typeof document.querySelector === 'function' ? document.querySelector('[data-slot="titlebar-v2"]') : null;
+          if (tb && typeof tb.getBoundingClientRect === 'function') {{
+            const rect = tb.getBoundingClientRect();
+            topPx = rect && rect.height > 0 ? Math.round(rect.bottom) : 36;
+          }} else {{
+            topPx = 36;
+          }}
+        }}
+        layer.style.top = topPx + 'px';
+        if (document.documentElement.style && typeof document.documentElement.style.setProperty === 'function') {{
+          document.documentElement.style.setProperty('--oct-titlebar-h', topPx + 'px');
+        }}
+
         // Single non-stacking scrim overlay controlled by wp.opacity
         let scrim = document.getElementById('oct-wallpaper-scrim');
         if (!scrim) {{
@@ -661,7 +732,7 @@ const definition = {{
           scrim.id = 'oct-wallpaper-scrim';
           layer.appendChild(scrim);
         }}
-        scrim.style.opacity = String(1 - clampNum(wp.opacity, 0.05, 1, 0.55));
+        scrim.style.opacity = String(1 - clampNum(wp.opacity, 0.05, 1, 0.45));
       }};
       if (document.body) mount();
       else document.addEventListener('DOMContentLoaded', mount, {{ once: true }});
@@ -998,6 +1069,48 @@ const definition = {{
           fitBox.appendChild(fitLbl);
           fitBox.appendChild(fitSel);
           sliders.appendChild(fitBox);
+
+          // Wallpaper Scope selector: Chat area only (below tabs) vs Full window
+          const scopeBox = document.createElement('div');
+          scopeBox.className = 'oct-slider-box';
+          const scopeLbl = document.createElement('span');
+          scopeLbl.textContent = ctx.t('wp.scope');
+          const scopeSel = document.createElement('select');
+          scopeSel.className = 'oct-select';
+          [
+            ['chat', ctx.t('wp.scope.chat')],
+            ['full', ctx.t('wp.scope.full')],
+          ].forEach(([val, label]) => {{
+            const o = document.createElement('option');
+            o.value = val;
+            o.textContent = label;
+            if (val === (curWp.scope || 'chat')) o.selected = true;
+            scopeSel.appendChild(o);
+          }});
+          scopeSel.addEventListener('change', () => {{
+            refreshWallpaper({{ ...wpState(), scope: scopeSel.value }});
+          }});
+          scopeBox.appendChild(scopeLbl);
+          scopeBox.appendChild(scopeSel);
+          sliders.appendChild(scopeBox);
+
+          // Text contrast boost toggle
+          const contrastBox = document.createElement('div');
+          contrastBox.className = 'oct-slider-box';
+          const contrastLbl = document.createElement('label');
+          contrastLbl.className = 'oct-toggle';
+          const contrastChk = document.createElement('input');
+          contrastChk.type = 'checkbox';
+          contrastChk.checked = curWp.textContrast !== false;
+          contrastChk.addEventListener('change', () => {{
+            refreshWallpaper({{ ...wpState(), textContrast: contrastChk.checked }});
+          }});
+          const contrastTxt = document.createElement('span');
+          contrastTxt.textContent = ctx.t('wp.contrast');
+          contrastLbl.appendChild(contrastChk);
+          contrastLbl.appendChild(contrastTxt);
+          contrastBox.appendChild(contrastLbl);
+          sliders.appendChild(contrastBox);
 
           wpSec.appendChild(sliders);
           wpSec.appendChild(wpStatus);
